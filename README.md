@@ -1,33 +1,94 @@
-# Spektra AI
+# Spektra AI · dev-orchestrator
 
-Dari requirement dan desain Figma ke rencana kerja yang bisa ditinjau oleh analis, desainer, developer, dan QA. Satu aplikasi TypeScript menggunakan React, Express, dan penyimpanan IndexedDB di browser.
+Spektra mengubah dokumen requirement dan desain Figma menjadi spesifikasi, skenario uji, dan daftar tugas. Setiap tugas terhubung ke kutipan sumber agar tim bisa memeriksa alasan di balik usulan teknis dan estimasi.
 
-## Mulai
+[Instalasi](#instalasi) · [Cara menggunakan](#cara-menggunakan) · [Mode AI](#dua-mesin-analisis) · [Terminal](#analisis-dari-terminal) · [Skill dan hooks](#skill-hooks-dan-memori)
 
-Gunakan Node.js 22.16+ dan npm. Di direktori proyek, jalankan perintah berikut.
+![Halaman Analisis baru dengan tab dokumen, teks, dan Figma serta delapan pilihan output](docs/screenshots/analisis-baru.png)
+
+## Instalasi
+
+Siapkan Git, Node.js 22.16 atau lebih baru, dan npm. Jalankan perintah berikut di terminal.
 
 ```sh
+git clone https://github.com/budisusanto911/dev-orchestrator.git
+cd dev-orchestrator
 npm ci
 npm run dev
 ```
 
-Buka [localhost port 5173](http://localhost:5173). Untuk menjalankan hasil build gunakan `npm run build` lalu `npm start`. Keduanya menggunakan port yang sama secara default. Server hanya menerima koneksi loopback. Ubah `PORT` di `.env` jika diperlukan.
+Buka [http://localhost:5173](http://localhost:5173) dan biarkan terminal tetap berjalan. Jika repo sudah ada di komputer Anda, mulai dari `npm ci` di folder proyek.
 
-### Coba satu alur lengkap
+Untuk mencoba **tanpa kunci API**, pilih **Coba contoh → Pengajuan Cuti → Mulai analisis**. Buka **Task Breakdown** untuk melihat tugas per peran. Untuk mencoba desain Figma bersama dokumen, ikuti panduan berikut.
 
-1. Pilih **Memori proyek**. Klik nama proyek untuk membuat proyek lain. Isi konteks teknis, konvensi, integrasi dan batasan. Simpan.
-2. Buka **Analisis baru**. Pilih template **Pengajuan Cuti** atau unggah [leave.md](examples/leave.md).
-3. Buka **Figma → Unggah JSON Figma** dan pilih [figma.json](examples/figma.json). Dua frame ditambahkan pada konteks dokumen. Tinjau teks sebelum melanjutkan.
-4. Pilih output lalu **Mulai analisis**. Kutipan dan nomor REQ menghubungkan spesifikasi fungsional, spesifikasi teknis, user flow, kebutuhan API, dampak database, task breakdown, skenario QA dan risiko.
-5. Di **Task Breakdown**, pilih peran untuk melihat beban kerja. Buka **Tetapkan PIC · Edit estimasi**, isi nama dan jam, klik **Terapkan**, lalu tandai pekerjaan selesai setelah diverifikasi. Estimasi total adalah jam orang, tanpa memperhitungkan jadwal paralel.
-6. Hasil otomatis masuk ke **Riwayat analisis**. Klik **Simpan** untuk menandai hasil. **Analisis ulang** membuat draf baru dengan memori proyek terkini. Laporan lama tetap ada.
-7. **Ekspor** menyediakan Markdown untuk bagian terpilih, CSV seluruh tugas untuk spreadsheet, serta JSON lengkap berisi teks sumber, snapshot memori proyek, analisis, PIC, dan progres. Pemilihan output mengatur tampilan dan Markdown. Mesin tetap membuat semua bagian agar tautan antarbagian konsisten.
+## Cara menggunakan
 
-Untuk draf lokal dari terminal, jalankan perintah berikut. CLI menerima TXT, Markdown, dan respons JSON Figma. Gunakan antarmuka browser untuk PDF atau DOCX.
+Contoh ini memakai dua file di folder [examples](examples). Semua langkah dan tangkapan layar menggunakan **Mode lokal**.
+
+### 1. Masukkan requirement
+
+1. Buka **Analisis baru → Unggah dokumen → pilih file**. Pilih [examples/leave.md](examples/leave.md).
+2. Klik **Tinjau teks**. Pastikan empat kebutuhan terbaca, mulai dari melihat kuota cuti hingga menerima notifikasi.
+
+Untuk mencoba data sendiri, unggah satu PDF, DOCX, TXT, atau MD. Anda juga bisa memilih **Tulis teks** dan menempelkan satu kebutuhan per baris.
+
+Jika tim punya aturan teknis, buka **Memori proyek**, pilih atau buat proyek, lalu isi arsitektur, konvensi, integrasi, dan batasan. Klik **Simpan memori**. Saat kembali ke **Analisis baru**, periksa nama proyek di sebelah kiri tombol **Mulai analisis**.
+
+### 2. Lampirkan desain Figma jika tersedia
+
+Buka **Figma → Unggah JSON Figma** dan pilih [examples/figma.json](examples/figma.json). Pastikan baris **Sumber analisis** menampilkan **Figma Portal Cuti + leave.md**. Pratinjau menunjukkan bahwa tombol **Ajukan cuti** di frame `12:34` mengarah ke formulir `12:35`.
+
+![Tab Figma setelah dua frame Portal Cuti digabungkan dengan dokumen leave.md](docs/screenshots/impor-figma.png)
+
+Untuk desain sendiri, tempel tautan file atau frame di tab **Figma**, masukkan token dengan izin `file_content:read` bila diminta, lalu klik **Impor Figma**. Lihat [sumber dan privasi](#sumber-dan-privasi) untuk batas impor dan cara memperoleh token.
+
+### 3. Jalankan analisis dan periksa hasilnya
+
+Biarkan delapan pilihan **Output analisis** tercentang dan klik **Mulai analisis**. Dalam contoh ini, empat pernyataan dan dua frame menghasilkan enam entri. Setiap entri memiliki ID yang sama di semua bagian laporan.
+
+![Spesifikasi fungsional REQ-01 yang menunjukkan aktor, kebutuhan, kriteria penerimaan, dan pertanyaan terbuka](docs/screenshots/spesifikasi.png)
+
+- Di **Spesifikasi Fungsional**, cari `REQ-01`. Klik **Sumber** untuk mencocokkan kutipan dengan dokumen. Buka **Perlu dikonfirmasi** untuk melihat pertanyaan yang perlu dijawab tim.
+- Ikuti ID yang sama di **User Flow**, **Spesifikasi Teknis**, **Kebutuhan API**, dan **Dampak Database** untuk meninjau rancangan.
+- Bandingkan **Skenario QA** dan **Potensi Risiko** dengan kriteria penerimaan. Periksa apakah alur gagal dan batas akses sudah tercakup.
+
+Di contoh ini, dokumen menyebut **alasan cuti** sebagai salah satu isian. Teks frame `12:35` hanya menunjukkan tanggal mulai, tanggal selesai, dan tombol kirim. Konfirmasikan dengan desainer di mana karyawan mengisi alasan cuti.
+
+### 4. Bagi tugas dan sesuaikan estimasi
+
+1. Buka **Task Breakdown**. Pilih peran seperti **Backend** atau **QA** untuk memeriksa beban kerjanya.
+2. Klik **Tetapkan PIC · Edit estimasi** pada tugas. Isi nama penanggung jawab dan perkiraan jam, lalu klik **Terapkan**.
+3. Periksa peninjau dan urutan kerja. Pada contoh ini, tugas backend `T1.2` dapat dimulai setelah analis menyelesaikan `T1.1`. Centang tugas yang sudah diverifikasi.
+
+![Rina telah menyelesaikan T1.1 dan Bima sedang ditetapkan sebagai PIC tugas backend T1.2 dengan estimasi empat jam](docs/screenshots/pembagian-tugas.png)
+
+Contoh ini menghasilkan **23 tugas** dengan estimasi awal **77 jam orang**. Angka tersebut menjumlahkan upaya semua peran. Durasi kalender bergantung pada kapasitas tim dan tugas yang bisa berjalan paralel.
+
+### 5. Simpan dan bagikan hasil
+
+Laporan otomatis masuk ke **Riwayat analisis** di browser ini. Klik **Simpan** agar laporan juga muncul di **Tersimpan**. Untuk merevisi masukan, klik **Analisis ulang**, edit teks, lalu jalankan lagi. Laporan sebelumnya tetap tersedia.
+
+Klik **Ekspor** dan pilih format sesuai kebutuhan penerima.
+
+| Format | Kapan digunakan | Isi |
+| --- | --- | --- |
+| Markdown (`.md`) | Meninjau spesifikasi bersama tim | Bagian yang dipilih sebelum analisis |
+| Daftar tugas (`.csv`) | Membagi pekerjaan di spreadsheet | Seluruh tugas, PIC, peninjau, dependensi, jam, status, dan kriteria penerimaan |
+| Data lengkap (`.json`) | Mengarsipkan satu analisis | Teks asli, memori proyek saat analisis, semua bagian laporan, PIC, dan progres |
+
+![Dialog Ekspor analisis dengan pilihan Markdown, daftar tugas CSV, dan data lengkap JSON](docs/screenshots/ekspor.png)
+
+Pilihan output mengatur tampilan dan ekspor Markdown. Mesin tetap menghasilkan semua bagian agar tautan antarbagian konsisten. Periksa isi file sebelum membagikannya, terutama teks asli dan konteks proyek dalam JSON.
+
+## Analisis dari terminal
+
+Setelah `npm ci`, jalankan perintah ini dari folder proyek untuk membuat `laporan.md` tanpa membuka browser atau menjalankan server.
 
 ```sh
 npm run --silent analyze -- examples/leave.md examples/figma.json > laporan.md
 ```
+
+CLI memakai mode lokal dan menerima TXT, Markdown, serta JSON Figma. Hapus argumen `examples/figma.json` jika hanya ingin menganalisis dokumen. Gunakan browser untuk PDF dan DOCX.
 
 ## Sumber dan privasi
 
@@ -43,7 +104,12 @@ npm run --silent analyze -- examples/leave.md examples/figma.json > laporan.md
 
 **Mode AI generatif** menggunakan empat panggilan ke satu model. Business Analyst menyusun fitur, aktor bisnis, alur dan kriteria. Arsitek menambahkan kontrak dan data. Tech Lead dan QA menerima hasil kedua tahap tersebut untuk menyusun tugas dan tinjauan risiko secara paralel. Server memeriksa skema, kutipan, urutan nomor, peran peninjau dan dependensi sebelum menyimpan hasil. Satu kegagalan membatalkan pembuatan laporan. Permintaan model yang sudah dikirim dapat tetap menimbulkan biaya.
 
-Untuk mengaktifkan integrasi, salin [.env.example](.env.example) sebagai `.env` jika belum ada. Konfigurasikan server lalu mulai ulang dan pilih mesin melalui **Pengaturan**.
+### Mengaktifkan model AI
+
+1. Jika belum ada file `.env`, buat salinan [.env.example](.env.example) bernama `.env` di folder utama repo.
+2. Isi `OPENAI_API_KEY` dan `OPENAI_MODEL` untuk layanan eksternal, atau isi `OPENAI_BASE_URL` dan `OPENAI_MODEL` untuk model lokal yang kompatibel.
+3. Hentikan server dengan **Ctrl+C** lalu jalankan kembali `npm run dev`.
+4. Buka **Pengaturan → Model AI → Simpan pengaturan**. Pastikan indikator di pojok kanan atas berubah menjadi **Mode AI** sebelum menjalankan analisis.
 
 | Variabel | Fungsi |
 | --- | --- |
@@ -64,6 +130,10 @@ Mode AI mengirim teks dan konteks proyek ke server serta penyedia yang dipilih. 
 
 ## Verifikasi
 
+Aplikasi memakai TypeScript, React, Express, dan IndexedDB. Untuk menjalankan hasil build di komputer sendiri, hentikan server pengembangan, jalankan `npm run build`, lalu `npm start`. Kedua server memakai port 5173 secara bawaan. Jika port sudah terpakai, ubah `PORT` di `.env` dan buka alamat yang tercetak di terminal.
+
+Untuk memeriksa tipe, menjalankan tes logika, dan menguji alur di browser, gunakan perintah berikut.
+
 ```sh
 npm run check
 npm run build
@@ -71,5 +141,3 @@ npm run test:e2e
 ```
 
 Playwright menggunakan Chrome lokal di macOS jika tersedia. Bila belum ada browser uji, jalankan `npx playwright install chromium`. Pengujian menggunakan contoh sintetis dan respons simulasi untuk Figma REST serta model AI, tanpa token atau panggilan berbayar.
-
-# dev-orchestrator
