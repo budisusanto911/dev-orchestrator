@@ -1,0 +1,4 @@
+interface:
+  display_name: "Requirement Analyst"
+  short_description: "Analisis sumber dan pembagian tugas multiaktor"
+  default_prompt: "Gunakan $requirement-analyst untuk meninjau requirement dan menyusun rencana kerja lintas peran."

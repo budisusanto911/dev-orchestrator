@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "SessionStart": [{
+      "hooks": [{ "type": "command", "command": "node \"$(git rev-parse --show-toplevel)/hooks/session-start.mjs\"", "timeout": 5 }]
+    }]
+  }
+}

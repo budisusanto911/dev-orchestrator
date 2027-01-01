@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "SessionStart": [{
+      "hooks": [{ "name": "spektra-memory", "type": "command", "command": "node \"$GEMINI_PROJECT_DIR/hooks/session-start.mjs\"", "timeout": 5000 }]
+    }]
+  }
+}

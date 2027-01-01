@@ -1,0 +1,22 @@
+{
+  "name": "Portal Cuti",
+  "document": {
+    "type": "DOCUMENT",
+    "children": [{
+      "type": "CANVAS", "name": "Aplikasi",
+      "children": [
+        {"type": "FRAME", "id": "12:34", "name": "Cuti Karyawan", "children": [
+          {"type": "TEXT", "characters": "Sisa kuota cuti"},
+          {"type": "INSTANCE", "name": "Button/Primary", "transitionNodeID": "12:35", "children": [
+            {"type": "TEXT", "characters": "Ajukan cuti"}
+          ]}
+        ]},
+        {"type": "FRAME", "id": "12:35", "name": "Form Pengajuan", "children": [
+          {"type": "TEXT", "characters": "Tanggal mulai"},
+          {"type": "TEXT", "characters": "Tanggal selesai"},
+          {"type": "TEXT", "characters": "Kirim pengajuan"}
+        ]}
+      ]
+    }]
+  }
+}
